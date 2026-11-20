@@ -50,6 +50,63 @@ screen extras():
 
     label __("Extras")
 
+    vbox:
+        xalign 0.7
+        yalign 0.6
+        spacing 75
+
+        style_prefix 'extras'
+        
+        hbox:
+            spacing 75
+            xalign 0.5
+            button:
+                ysize 297
+                xsize 340
+                at hover_rotate
+                add "gui/button/polaroid@2.png"
+                text "Achievements" yalign 1.0 xalign 0.5
+                action ShowMenu("achievement_gallery")
+                hovered Play('sound', randomizeAudio())
+
+            button:
+                ysize 297
+                xsize 340
+                at hover_rotate
+                add "gui/button/polaroid@2.png"
+                text "Journal" yalign 1.0 xalign 0.5
+                action [ShowMenu("journal", 1), Function(open_journal_achievement.grant)]
+                hovered Play('sound', randomizeAudio())
+
+            button:
+                ysize 297
+                xsize 340
+                at hover_rotate
+                add "gui/button/polaroid@2.png"
+                text "Gallery" yalign 1.0 xalign 0.5
+                action None
+                hovered Play('sound', randomizeAudio())
+
+        hbox:
+            spacing 75
+            xalign 0.5
+            button:
+                ysize 297
+                xsize 340
+                at hover_rotate
+                add "gui/button/polaroid@2.png"
+                text "Music Room" yalign 1.0 xalign 0.5
+                action ShowMenu("music_room3", mr=music_room)
+                hovered Play('sound', randomizeAudio())
+            button:
+                ysize 297
+                xsize 340
+                at hover_rotate
+                add "gui/button/polaroid@2.png"
+                text "Credits" yalign 1.0 xalign 0.5
+                action Jump("credits")
+                hovered Play('sound', randomizeAudio())
+
 style return_button:
     xpos 45
     yalign 1.0

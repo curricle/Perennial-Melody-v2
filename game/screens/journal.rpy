@@ -15,6 +15,14 @@ transform rotated:
     rotate rotation()
     rotate_pad False
 
+transform hover_rotate:
+    on idle:
+        rotate 0
+        rotate_pad False
+    on hover:
+        rotate renpy.random.randint(-3, 3)
+        rotate_pad False
+
 screen journal(page):
     tag menu
     default journal_page = page

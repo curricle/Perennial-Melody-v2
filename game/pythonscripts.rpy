@@ -55,6 +55,10 @@ init python:
         return renpy.random.choice(button_bg_list)
 
     def rotation():
-        return renpy.random.randint(-5, 5)
+        random_int = renpy.random.randint(-5, 5)
+        if random_int is not 0:
+            return random_int
+        else:
+            return 1
 
                    
