@@ -86,7 +86,7 @@ screen main_menu():
 
             ## Help isn't necessary or relevant to mobile devices.
             textbutton _('Help').upper():
-                background Frame("gui/button/mm_btn_02.png")
+                background Frame("gui/button/mm_btn_04.png")
                 hover_background Frame("mm_btn_hover_bg")
                 xalign 0.5
                 xsize 456

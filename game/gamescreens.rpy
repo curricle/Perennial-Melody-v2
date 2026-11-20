@@ -3,6 +3,15 @@
 #                                             IMAGEMAPS                                               #
 #                                                                                                     #
 #######################################################################################################
+image bedmap_hover:
+    Image("images/imagemaps/bg bed hover 01.png")
+    pause .75
+    Image("images/imagemaps/bg bed hover 02.png")
+    pause .75
+    Image("images/imagemaps/bg bed hover 03.png")
+    pause .75
+    repeat
+
 
 screen dust():
     modal False
@@ -14,15 +23,17 @@ screen dust():
 screen bedmap:
 
     imagemap: 
-        auto "images/bg_bed_%s.png"
+        ground "images/bg_bed_ground.png"
+        idle "images/bed_bg_idle.png"
+        hover "bedmap_hover"
 
-        hotspot(321,204,50,84) action Jump("keys")
-        hotspot(12,471,225,305) action Jump("planttwo")
-        hotspot(408,127,238,447) action Jump("mirror")
+        hotspot(290,195,75,100) action Jump("keys")
+        hotspot(0,460,240,335) action Jump("planttwo")
+        hotspot(390,127,280,447) action Jump("mirror")
         hotspot(819,485,151,83) action Jump("oatmeal")
         hotspot(1521,509,93,45) action Jump("phone") 
         hotspot(1340,653,556,266) action Jump("books")
-        hotspot(1633,325,223,223) action Jump("plantone")          
+        hotspot(1617,315,240,240) action Jump("plantone")          
 
     imagebutton auto "images/couch_%s.png" focus_mask True action Jump("bed")
     imagebutton auto "images/id_%s.png" focus_mask True action Jump("id")
