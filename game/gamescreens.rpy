@@ -12,6 +12,50 @@ image bedmap_hover:
     pause .75
     repeat
 
+image pcmap_hover:
+    Image("images/imagemaps/bg pc hover 1.png")
+    pause .75
+    Image("images/imagemaps/bg pc hover 2.png")
+    pause .75
+    Image("images/imagemaps/bg pc hover 3.png")
+    pause .75
+    repeat    
+
+image bed_hover:
+    Image("images/couch_hover_1.png")
+    pause .75
+    Image("images/couch_hover_2.png")
+    pause .75
+    Image("images/couch_hover_3.png")
+    pause .75
+    repeat    
+
+image id_hover:
+    Image("images/id_hover_01.png")
+    pause .75
+    Image("images/id_hover_02.png")
+    pause .75
+    Image("images/id_hover_03.png")
+    pause .75
+    repeat    
+
+image oatmeal_hover:
+    Image("images/oatmeal_hover_1.png")
+    pause .75
+    Image("images/oatmeal_hover_2.png")
+    pause .75
+    Image("images/oatmeal_hover_3.png")
+    pause .75
+    repeat    
+
+image books_hover:
+    Image("images/books_hover_1.png")
+    pause .75
+    Image("images/books_hover_2.png")
+    pause .75
+    Image("images/books_hover_3.png")
+    pause .75
+    repeat    
 
 screen dust():
     modal False
@@ -30,13 +74,30 @@ screen bedmap:
         hotspot(290,195,75,100) action Jump("keys")
         hotspot(0,460,240,335) action Jump("planttwo")
         hotspot(390,127,280,447) action Jump("mirror")
-        hotspot(819,485,151,83) action Jump("oatmeal")
+        #hotspot(819,485,151,83) action Jump("oatmeal")
         hotspot(1521,509,93,45) action Jump("phone") 
-        hotspot(1340,653,556,266) action Jump("books")
+        # hotspot(1340,653,556,266) action Jump("books")
         hotspot(1617,315,240,240) action Jump("plantone")          
 
     imagebutton auto "images/couch_%s.png" focus_mask True action Jump("bed")
-    imagebutton auto "images/id_%s.png" focus_mask True action Jump("id")
+    
+    imagebutton:
+        idle "images/oatmeal_idle.png"
+        hover "oatmeal_hover"
+        focus_mask True
+        action Jump("oatmeal")
+
+    imagebutton:
+        idle "images/books_idle.png"
+        hover "books_hover"
+        focus_mask True
+        action Jump("books")
+
+    imagebutton:
+        idle "images/id_idle.png"
+        hover "id_hover" 
+        focus_mask True 
+        action Jump("id")
     imagebutton auto "images/turn_%s.png" focus_mask True action Jump("pcmapScene")
 
     add "dust_background"
@@ -46,10 +107,12 @@ screen bedmap:
 screen pcmap:
 
     imagemap: 
-        auto "images/bg_pc_%s.png"
+        ground "images/bg_pc_ground.png"
+        idle "images/bed_pc_idle.png"
+        hover "pcmap_hover"
 
         hotspot(713,360,387,261) action Jump("pc")
-        hotspot(1206,699,264,345) action Jump("laundry")
+        hotspot(1190,699,284,355) action Jump("laundry")
         hotspot(1102,520,83,94) action Jump("meds")
  
         #only accessible in scenario 3
